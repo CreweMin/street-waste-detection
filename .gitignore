@@ -39,3 +39,6 @@ yarn-error.log*
 .DS_Store
 .vscode/
 .idea/
+
+# Large raw screen recordings (keep compressed .mp4 in git)
+screenshots/*.mov

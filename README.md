@@ -69,3 +69,14 @@ In Progress:
 ## Project Status
 
 This is an independent development project and an ongoing exploration of AI Agent-driven software engineering.
+
+## Screenshots
+
+### Main Page
+![Main Page](screenshots/mainpage.png)
+
+### Guide Video
+<video src="screenshots/how-to-use.mp4" controls width="100%"></video>
+
+[Download / Watch Demo Video (`screenshots/how-to-use.mp4`)](screenshots/how-to-use.mp4)
+
