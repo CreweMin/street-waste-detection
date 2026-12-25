@@ -1,5 +1,6 @@
-"""Pure Python CV pipeline for Street Waste Detection (MVP Milestone M4)."""
+"""Pure Python CV pipeline for Street Waste Detection (MVP Milestones M4 & M5)."""
 
+from .cropper import make_crop_writer, resolve_crop_path, save_evidence_crop
 from .detector_base import BaseDetector
 from .gps_sync import (
     compute_frame_utc,
@@ -31,12 +32,17 @@ from .models import (
     format_utc_iso,
     parse_utc_iso,
 )
-from .pipeline import CropWriter, default_crop_key_builder, run_pipeline
+from .pipeline import CropWriter, create_detector, default_crop_key_builder, run_pipeline
 from .video_reader import (
     RawFrame,
     SampledFrame,
     sample_frames_from_iterator,
     sample_video_frames,
+)
+from .yolo_detector import (
+    DEFAULT_YOLO_CLASS_MAP,
+    DetectorUnavailableError,
+    YoloDetector,
 )
 
 __all__ = [
@@ -45,9 +51,11 @@ __all__ = [
     "CropWriter",
     "CvPipelineError",
     "DEFAULT_MOCK_SCHEDULE",
+    "DEFAULT_YOLO_CLASS_MAP",
     "DETECTION_MODES",
     "DetectionItem",
     "DetectionRunResult",
+    "DetectorUnavailableError",
     "FrameContext",
     "GPS_MATCH_STATUSES",
     "GPS_SOURCES",
@@ -63,16 +71,21 @@ __all__ = [
     "TIMESTAMP_SOURCES",
     "VideoReadError",
     "WASTE_CLASSES",
+    "YoloDetector",
     "compute_frame_utc",
+    "create_detector",
     "default_crop_key_builder",
     "format_utc_iso",
     "haversine_distance_m",
     "load_gps_csv",
+    "make_crop_writer",
     "match_frame_to_gps",
     "parse_gps_csv_text",
     "parse_utc_iso",
+    "resolve_crop_path",
     "run_pipeline",
     "sample_frames_from_iterator",
     "sample_video_frames",
+    "save_evidence_crop",
     "validate_timeline_overlap",
 ]

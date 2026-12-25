@@ -9,10 +9,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-from app.api import health, media, videos
+from app.api import detections, health, jobs, media, tasks, videos
 from app.config import Settings, get_settings
 from app.db.init_db import init_db
 from app.db.session import create_db_engine, create_session_factory
+from app.services.jobs import recover_interrupted_jobs
 from app.errors import (
     INTERNAL_ERROR,
     INVALID_FILE_TYPE,
@@ -35,6 +36,12 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
     async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
         init_db(engine)
         storage.ensure_directories()
+        db = session_factory()
+        try:
+            recovered_count = recover_interrupted_jobs(db)
+            app.state.recovered_jobs_on_startup = recovered_count
+        finally:
+            db.close()
         yield
         engine.dispose()
 
@@ -113,6 +120,9 @@ def create_app(settings: Optional[Settings] = None) -> FastAPI:
 
     app.include_router(health.router, prefix="/api")
     app.include_router(videos.router, prefix="/api")
+    app.include_router(jobs.router, prefix="/api")
+    app.include_router(detections.router, prefix="/api")
+    app.include_router(tasks.router, prefix="/api")
     app.include_router(media.router, prefix="/api")
 
     return app

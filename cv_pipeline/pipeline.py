@@ -9,6 +9,7 @@ from typing import Any, Callable, Iterable, List, Optional, Union
 
 from .detector_base import BaseDetector
 from .gps_sync import compute_frame_utc, match_frame_to_gps, validate_timeline_overlap
+from .mock_detector import MockDetector
 from .models import (
     BoundingBox,
     DetectionItem,
@@ -17,10 +18,20 @@ from .models import (
     GpsTrack,
 )
 from .video_reader import RawFrame, sample_video_frames
+from .yolo_detector import YoloDetector
 
 # Hook signature for M5 crop generator:
 # (job_id, detection_id, frame_image, bbox, waste_class) -> crop_storage_key
 CropWriter = Callable[[str, str, Any, BoundingBox, str], str]
+
+
+def create_detector(detection_mode: str = "mock", **kwargs: Any) -> BaseDetector:
+    """Instantiate a ``BaseDetector`` for the requested mode (``mock`` or ``real``)."""
+    if detection_mode == "mock":
+        return MockDetector(**kwargs)
+    if detection_mode == "real":
+        return YoloDetector(**kwargs)
+    raise ValueError(f"Unsupported detection_mode '{detection_mode}'. Expected 'mock' or 'real'.")
 
 
 def default_crop_key_builder(

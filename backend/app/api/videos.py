@@ -2,7 +2,7 @@
 
 from typing import List, Optional
 
-from fastapi import APIRouter, File, Form, Request, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, File, Form, Request, UploadFile, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -10,6 +10,7 @@ from app.config import Settings
 from app.db.models import GpsPoint, UploadJob, Video, generate_uuid
 from app.errors import FILE_TOO_LARGE, INTERNAL_ERROR, AppError
 from app.schemas import VideoListResponse, VideoSummary, VideoUploadResponse
+from app.services.runner import run_processing_job
 from app.services.validation import (
     sanitize_original_filename,
     validate_and_parse_gps_csv,
@@ -52,6 +53,7 @@ async def _read_bounded_upload(upload: UploadFile, max_bytes: int, label: str) -
 )
 async def upload_video(
     request: Request,
+    background_tasks: BackgroundTasks,
     video: UploadFile = File(...),
     gps_csv: UploadFile = File(...),
     video_start_utc: Optional[str] = Form(default=None),
@@ -181,6 +183,14 @@ async def upload_video(
             code=INTERNAL_ERROR,
             message="Failed to persist uploaded video and job metadata.",
         ) from exc
+
+    background_tasks.add_task(
+        run_processing_job,
+        job_id,
+        session_factory,
+        settings,
+        storage,
+    )
 
     return VideoUploadResponse(
         video_id=video_id,
