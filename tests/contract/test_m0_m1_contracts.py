@@ -136,16 +136,28 @@ class TestM0Contracts(unittest.TestCase):
         point_props = schema["$defs"]["GpsPoint"]["properties"]
         self.assertIs(point_props["is_synthetic"]["const"], True)
 
-    @unittest.expectedFailure
     def test_error_response_schema_matches_taxonomy(self) -> None:
-        """Known M0 contract drift: PROCESS_RESTARTED is in taxonomy.json
-        but missing from contracts/schemas/error_response.schema.json.
-        Reported as Change Request to Technical Lead.
+        """Verify error_response.schema.json error codes match taxonomy.json
+        (including PROCESS_RESTARTED, added after Change Request resolution).
         """
         schema = self.schemas["error_response.schema.json"]
         schema_codes = set(schema["properties"]["error"]["properties"]["code"]["enum"])
         taxonomy_codes = set(self.taxonomy["error_codes"])
         self.assertEqual(schema_codes, taxonomy_codes)
+
+    def test_openapi_error_codes_match_taxonomy(self) -> None:
+        """Verify contracts/openapi.yaml ErrorDetail code enum matches taxonomy.json."""
+        openapi_path = CONTRACTS_DIR / "openapi.yaml"
+        text = openapi_path.read_text(encoding="utf-8")
+        match = re.search(
+            r"^\s*code:\s*\n\s*type:\s*string\s*\n\s*enum:\s*\n((?:\s*-\s*[A-Z_]+\s*\n)+)",
+            text,
+            re.MULTILINE,
+        )
+        self.assertIsNotNone(match, "Could not locate ErrorDetail code enum in openapi.yaml")
+        openapi_codes = set(re.findall(r"-\s*([A-Z_]+)", match.group(1)))
+        taxonomy_codes = set(self.taxonomy["error_codes"])
+        self.assertEqual(openapi_codes, taxonomy_codes)
 
 
 class TestM1SyntheticFixture(unittest.TestCase):
