@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.000
+1. Main Dashboard: 10 waste cleanup tasks displayed on the interactive Leaflet map.
+
+00:00:06.000 --> 00:00:11.000
+2. Click "+ Upload" in the top bar to open the Video & Synthetic GPS upload modal.
+
+00:00:11.000 --> 00:00:15.000
+3. Select the road-scene MP4 video and matching synthetic UTC GPS CSV track.
+
+00:00:15.000 --> 00:00:19.000
+4. Confirm Video Start UTC (mock mode), then click "Upload & Queue Job".
+
+00:00:19.000 --> 00:00:24.000
+5. Open a task pin to inspect details, confidence, provenance badges, and merged detections.
+
+00:00:24.000 --> 00:00:31.000
+6. Select another task (Cardboard - Open) — the right panel jumps to the matched video PTS.
+
+00:00:31.000 --> 00:00:35.000
+7. Inspect an "In Progress" Other Litter task and check its GPS & model metadata.
+
+00:00:35.000 --> 00:00:39.000
+8. Use left-panel waste type checkboxes to filter the map and task list (Dismissed example).
+
+00:00:39.000 --> 00:00:42.500
+9. Review filtered results and operator notes in the right-side detail panel.
