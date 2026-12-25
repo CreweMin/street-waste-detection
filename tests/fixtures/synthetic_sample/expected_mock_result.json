@@ -1,0 +1,69 @@
+{
+  "job_id": "mock-job-synthetic-sample-001",
+  "detection_mode": "mock",
+  "is_mock": true,
+  "model_name": "mock-detector",
+  "model_version": "1.0.0",
+  "policy_review_required": false,
+  "frames_sampled": 8,
+  "frames_unmatched_gps": 0,
+  "detections": [
+    {
+      "frame_index": 10,
+      "frame_pts_sec": 1.0,
+      "timestamp_source": "pts",
+      "frame_utc": "2026-12-25T08:00:01Z",
+      "waste_class": "plastic_bottle",
+      "confidence": 0.92,
+      "bbox": {
+        "x1": 240.0,
+        "y1": 220.0,
+        "x2": 290.0,
+        "y2": 280.0
+      },
+      "crop_storage_key": "crops/mock-job-synthetic-sample-001/det_0001.jpg",
+      "latitude": 35.681316,
+      "longitude": 139.767165,
+      "gps_match_status": "exact",
+      "is_synthetic_gps": true
+    },
+    {
+      "frame_index": 35,
+      "frame_pts_sec": 3.5,
+      "timestamp_source": "pts",
+      "frame_utc": "2026-12-25T08:00:03.500Z",
+      "waste_class": "cardboard",
+      "confidence": 0.87,
+      "bbox": {
+        "x1": 310.0,
+        "y1": 205.0,
+        "x2": 410.0,
+        "y2": 295.0
+      },
+      "crop_storage_key": "crops/mock-job-synthetic-sample-001/det_0002.jpg",
+      "latitude": 35.681516,
+      "longitude": 139.767265,
+      "gps_match_status": "interpolated",
+      "is_synthetic_gps": true
+    },
+    {
+      "frame_index": 60,
+      "frame_pts_sec": 6.0,
+      "timestamp_source": "pts",
+      "frame_utc": "2026-12-25T08:00:06Z",
+      "waste_class": "plastic_bag",
+      "confidence": 0.81,
+      "bbox": {
+        "x1": 180.0,
+        "y1": 230.0,
+        "x2": 250.0,
+        "y2": 290.0
+      },
+      "crop_storage_key": "crops/mock-job-synthetic-sample-001/det_0003.jpg",
+      "latitude": 35.681716,
+      "longitude": 139.767365,
+      "gps_match_status": "exact",
+      "is_synthetic_gps": true
+    }
+  ]
+}

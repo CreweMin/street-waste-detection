@@ -469,6 +469,7 @@ components:
                 - FILE_TOO_LARGE
                 - MISSING_VIDEO_START_TIME
                 - GPS_TIMELINE_MISMATCH
+                - PROCESS_RESTARTED
                 - INTERNAL_ERROR
             message:
               type: string

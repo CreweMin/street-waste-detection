@@ -1,0 +1,78 @@
+"""Pure Python CV pipeline for Street Waste Detection (MVP Milestone M4)."""
+
+from .detector_base import BaseDetector
+from .gps_sync import (
+    compute_frame_utc,
+    haversine_distance_m,
+    load_gps_csv,
+    match_frame_to_gps,
+    parse_gps_csv_text,
+    validate_timeline_overlap,
+)
+from .mock_detector import DEFAULT_MOCK_SCHEDULE, MockDetector
+from .models import (
+    DETECTION_MODES,
+    GPS_MATCH_STATUSES,
+    GPS_SOURCES,
+    TIMESTAMP_SOURCES,
+    WASTE_CLASSES,
+    BoundingBox,
+    CvPipelineError,
+    DetectionItem,
+    DetectionRunResult,
+    FrameContext,
+    GpsMatch,
+    GpsPoint,
+    GpsTimelineMismatchError,
+    GpsTrack,
+    InvalidGpsCsvError,
+    RawDetection,
+    VideoReadError,
+    format_utc_iso,
+    parse_utc_iso,
+)
+from .pipeline import CropWriter, default_crop_key_builder, run_pipeline
+from .video_reader import (
+    RawFrame,
+    SampledFrame,
+    sample_frames_from_iterator,
+    sample_video_frames,
+)
+
+__all__ = [
+    "BaseDetector",
+    "BoundingBox",
+    "CropWriter",
+    "CvPipelineError",
+    "DEFAULT_MOCK_SCHEDULE",
+    "DETECTION_MODES",
+    "DetectionItem",
+    "DetectionRunResult",
+    "FrameContext",
+    "GPS_MATCH_STATUSES",
+    "GPS_SOURCES",
+    "GpsMatch",
+    "GpsPoint",
+    "GpsTimelineMismatchError",
+    "GpsTrack",
+    "InvalidGpsCsvError",
+    "MockDetector",
+    "RawDetection",
+    "RawFrame",
+    "SampledFrame",
+    "TIMESTAMP_SOURCES",
+    "VideoReadError",
+    "WASTE_CLASSES",
+    "compute_frame_utc",
+    "default_crop_key_builder",
+    "format_utc_iso",
+    "haversine_distance_m",
+    "load_gps_csv",
+    "match_frame_to_gps",
+    "parse_gps_csv_text",
+    "parse_utc_iso",
+    "run_pipeline",
+    "sample_frames_from_iterator",
+    "sample_video_frames",
+    "validate_timeline_overlap",
+]
