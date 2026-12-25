@@ -173,6 +173,8 @@ export function listTasks(params?: ListTasksParams): Promise<ListResponse<Cleanu
           waste_class: params.waste_class,
           detection_mode: params.detection_mode,
           bbox: params.bbox,
+          from_utc: params.from_utc,
+          to_utc: params.to_utc,
         }
       : undefined,
   );
@@ -198,4 +200,8 @@ export function updateTask(
 
 export function getCropImageUrl(detectionId: string): string {
   return `${API_BASE}/media/crops/${encodeURIComponent(detectionId)}`;
+}
+
+export function getVideoStreamUrl(videoId: string): string {
+  return `${API_BASE}/media/videos/${encodeURIComponent(videoId)}`;
 }

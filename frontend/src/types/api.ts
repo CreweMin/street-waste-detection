@@ -146,6 +146,7 @@ export interface JobRetryResponse {
 export interface FrameDetection {
   id: string;
   job_id: string;
+  video_id?: string;
   cleanup_task_id: string | null;
   frame_index: number;
   frame_pts_sec: number;
@@ -155,6 +156,7 @@ export interface FrameDetection {
   confidence: number;
   bbox: BoundingBox;
   evidence_image_url: string;
+  video_url?: string;
   latitude: number | null;
   longitude: number | null;
   gps_match_status: GpsMatchStatus;
@@ -219,4 +221,6 @@ export interface ListTasksParams {
   waste_class?: WasteClass;
   detection_mode?: DetectionMode;
   bbox?: string;
+  from_utc?: string;
+  to_utc?: string;
 }

@@ -57,6 +57,8 @@ def list_tasks(
     waste_class: Optional[WasteClass] = Query(default=None),
     detection_mode: Optional[DetectionMode] = Query(default=None),
     bbox: Optional[str] = Query(default=None),
+    from_utc: Optional[str] = Query(default=None),
+    to_utc: Optional[str] = Query(default=None),
 ) -> CleanupTaskListResponse:
     """List cleanup tasks for map and list views with optional filtering."""
     parsed_bbox = parse_bbox_param(bbox) if bbox is not None else None
@@ -71,6 +73,10 @@ def list_tasks(
             stmt = stmt.where(CleanupTask.primary_class == waste_class)
         if detection_mode is not None:
             stmt = stmt.where(CleanupTask.detection_mode == detection_mode)
+        if from_utc is not None:
+            stmt = stmt.where(CleanupTask.last_seen_utc >= from_utc)
+        if to_utc is not None:
+            stmt = stmt.where(CleanupTask.last_seen_utc <= to_utc)
         if parsed_bbox is not None:
             min_lon, min_lat, max_lon, max_lat = parsed_bbox
             stmt = stmt.where(

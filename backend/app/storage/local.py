@@ -132,6 +132,9 @@ class LocalMediaStorage(MediaStorage):
     def resolve_crop_path(self, storage_key: str) -> Path:
         return self.resolve_path(storage_key, allowed_subdir=CROPS_SUBDIR)
 
+    def resolve_video_path(self, storage_key: str) -> Path:
+        return self.resolve_path(storage_key, allowed_subdir=VIDEOS_SUBDIR)
+
     def _write_bytes(self, storage_key: str, content: bytes, subdir: str) -> str:
         target = self.resolve_path(storage_key, allowed_subdir=subdir)
         target.parent.mkdir(parents=True, exist_ok=True)

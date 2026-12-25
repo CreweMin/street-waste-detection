@@ -25,6 +25,7 @@ def to_detection_response(det: FrameDetection) -> FrameDetectionResponse:
     return FrameDetectionResponse(
         id=det.id,
         job_id=det.job_id,
+        video_id=det.video_id,
         cleanup_task_id=det.cleanup_task_id,
         frame_index=det.frame_index,
         frame_pts_sec=det.frame_pts_sec,
@@ -39,6 +40,7 @@ def to_detection_response(det: FrameDetection) -> FrameDetectionResponse:
             y2=det.bbox_y2,
         ),
         evidence_image_url=f"/api/media/crops/{det.id}",
+        video_url=f"/api/media/videos/{det.video_id}",
         latitude=det.latitude,
         longitude=det.longitude,
         gps_match_status=det.gps_match_status,  # type: ignore[arg-type]

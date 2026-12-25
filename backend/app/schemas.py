@@ -125,6 +125,7 @@ class FrameDetectionResponse(BaseModel):
 
     id: str
     job_id: str
+    video_id: str
     cleanup_task_id: Optional[str]
     frame_index: int = Field(ge=0)
     frame_pts_sec: float = Field(ge=0)
@@ -134,6 +135,7 @@ class FrameDetectionResponse(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     bbox: BoundingBox
     evidence_image_url: str
+    video_url: str
     latitude: Optional[float] = Field(default=None, ge=-90.0, le=90.0)
     longitude: Optional[float] = Field(default=None, ge=-180.0, le=180.0)
     gps_match_status: GpsMatchStatus
