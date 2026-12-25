@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://street-waste-detection.local/contracts/schemas/error_response.schema.json",
+  "title": "ErrorResponse",
+  "description": "Uniform error envelope returned by all 4xx and 5xx API responses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["error"],
+  "properties": {
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "message", "details", "request_id"],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "INVALID_FILE_TYPE",
+            "INVALID_GPS_CSV",
+            "INVALID_PATH",
+            "RESOURCE_NOT_FOUND",
+            "INVALID_JOB_STATE",
+            "INVALID_TASK_TRANSITION",
+            "FILE_TOO_LARGE",
+            "MISSING_VIDEO_START_TIME",
+            "GPS_TIMELINE_MISMATCH",
+            "INTERNAL_ERROR"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "details": {
+          "type": "object"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

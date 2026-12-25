@@ -1,0 +1,70 @@
+{
+  "schema_version": "1.0.0",
+  "waste_classes": [
+    "plastic_bottle",
+    "cardboard",
+    "plastic_bag",
+    "other_litter"
+  ],
+  "detection_modes": [
+    "mock",
+    "real"
+  ],
+  "job_statuses": [
+    "QUEUED",
+    "PROCESSING",
+    "COMPLETED",
+    "FAILED"
+  ],
+  "job_transitions": {
+    "QUEUED": ["PROCESSING", "FAILED"],
+    "PROCESSING": ["COMPLETED", "FAILED"],
+    "COMPLETED": [],
+    "FAILED": ["QUEUED"]
+  },
+  "task_statuses": [
+    "OPEN",
+    "IN_PROGRESS",
+    "RESOLVED",
+    "DISMISSED"
+  ],
+  "task_transitions": {
+    "OPEN": ["IN_PROGRESS", "RESOLVED", "DISMISSED"],
+    "IN_PROGRESS": ["RESOLVED", "DISMISSED", "OPEN"],
+    "RESOLVED": ["OPEN"],
+    "DISMISSED": ["OPEN"]
+  },
+  "active_task_statuses_for_dedup": [
+    "OPEN",
+    "IN_PROGRESS"
+  ],
+  "gps_match_statuses": [
+    "exact",
+    "interpolated",
+    "unmatched"
+  ],
+  "timestamp_sources": [
+    "pts",
+    "fps_fallback"
+  ],
+  "gps_sources": [
+    "synthetic_csv"
+  ],
+  "video_start_sources": [
+    "user_supplied",
+    "container_metadata"
+  ],
+  "error_codes": [
+    "INVALID_FILE_TYPE",
+    "INVALID_GPS_CSV",
+    "INVALID_PATH",
+    "RESOURCE_NOT_FOUND",
+    "INVALID_JOB_STATE",
+    "INVALID_TASK_TRANSITION",
+    "FILE_TOO_LARGE",
+    "MISSING_VIDEO_START_TIME",
+    "GPS_TIMELINE_MISMATCH",
+    "PROCESS_RESTARTED",
+    "INTERNAL_ERROR"
+  ]
+}
